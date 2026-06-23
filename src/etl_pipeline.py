@@ -37,3 +37,6 @@ df.to_sql(
 )
 
 print("Data loaded successfully into PostgreSQL!")
+
+print(df.shape)
+print("Inserted rows:", len(df))
