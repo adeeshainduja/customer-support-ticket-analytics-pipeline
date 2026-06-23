@@ -1,0 +1,19 @@
+.# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database files
+*.db
+
+# CSV data (optional)
+data/
+
+# OS files
+.DS_Store
+
+# IDE
+.vscode/

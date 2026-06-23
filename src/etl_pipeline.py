@@ -21,7 +21,7 @@ df["satisfaction_score"] = df["satisfaction_score"].fillna(0)
 # =====================
 
 DB_USER = "postgres"
-DB_PASSWORD = "your_password"
+DB_PASSWORD = "780416"
 DB_HOST = "localhost"
 DB_PORT = "5432"
 DB_NAME = "support_ticket_db"
