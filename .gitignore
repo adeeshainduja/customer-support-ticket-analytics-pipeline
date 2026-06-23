@@ -17,3 +17,5 @@ data/
 
 # IDE
 .vscode/
+
+node_modules
