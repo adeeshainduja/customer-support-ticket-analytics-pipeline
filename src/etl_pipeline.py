@@ -32,7 +32,8 @@ df.to_sql(
     "customer_support_tickets",
     engine,
     if_exists="replace",
-    index=False
+    index=False,
+    method="multi"
 )
 
 print("Data loaded successfully into PostgreSQL!")
