@@ -3,17 +3,17 @@ import React, { useState } from "react";
 import OverviewDashboard from "./pages/OverviewDashboard";
 import TicketAnalysisPage from "./pages/TicketAnalysisPage";
 import AgentPerformancePage from "./pages/AgentPerformancePage";
-// import TimeAnalysisPage from "./pages/TimeAnalysisPage";
-// import ChannelAnalysisPage from "./pages/ChannelAnalysisPage";
-// import SLAAnalysisPage from "./pages/SLAAnalysisPage";
+import TimeAnalysisPage from "./pages/TimeAnalysisPage";
+import ChannelAnalysisPage from "./pages/ChannelAnalysisPage";
+import SLAAnalysisPage from "./pages/SLAAnalysisPage";
 
 type Page =
   | "overview"
-  | "tickets";
+  | "tickets"
   | "agents"
-//  | "time"
-//  | "channel"
-//  | "sla";
+  | "time"
+  | "channel"
+  | "sla";
 
 const App: React.FC = () => {
   const [activePage, setActivePage] = useState<Page>("overview");
@@ -22,8 +22,22 @@ const App: React.FC = () => {
     switch (activePage) {
       case "overview":
         return <OverviewDashboard />;
+
       case "tickets":
         return <TicketAnalysisPage />;
+
+      case "agents":
+        return <AgentPerformancePage />;
+
+      case "time":
+        return <TimeAnalysisPage />;
+
+      case "channel":
+        return <ChannelAnalysisPage />;
+
+      case "sla":
+        return <SLAAnalysisPage />;
+
       default:
         return <OverviewDashboard />;
     }
@@ -55,23 +69,39 @@ const App: React.FC = () => {
             onClick={() => setActivePage("tickets")}
           />
 
-          {/* Future pages */}
-          <SidebarButton label="Agent Performance" disabled />
-          <SidebarButton label="Time Analysis" disabled />
-          <SidebarButton label="Channel Analysis" disabled />
-          <SidebarButton label="SLA Monitoring" disabled />
+          <SidebarButton
+            label="Agent Performance"
+            active={activePage === "agents"}
+            onClick={() => setActivePage("agents")}
+          />
+
+          <SidebarButton
+            label="Time Analysis"
+            active={activePage === "time"}
+            onClick={() => setActivePage("time")}
+          />
+
+          <SidebarButton
+            label="Channel Analysis"
+            active={activePage === "channel"}
+            onClick={() => setActivePage("channel")}
+          />
+
+          <SidebarButton
+            label="SLA Monitoring"
+            active={activePage === "sla"}
+            onClick={() => setActivePage("sla")}
+          />
         </nav>
       </div>
 
       {/* MAIN CONTENT */}
-      <div style={{ flex: 1 }}>{renderPage()}</div>
+      <div style={{ flex: 1, padding: "20px" }}>{renderPage()}</div>
     </div>
   );
 };
 
-/**
- * Sidebar Button Component
- */
+/* Sidebar Button */
 const SidebarButton = ({
   label,
   active,
@@ -94,6 +124,7 @@ const SidebarButton = ({
         background: active ? "#2F80ED" : "transparent",
         opacity: disabled ? 0.4 : 1,
         color: "#fff",
+        transition: "0.2s",
       }}
     >
       {label}
