@@ -2,9 +2,7 @@ import React, { useState } from "react";
 
 import OverviewDashboard from "./pages/OverviewDashboard";
 import TicketAnalysisPage from "./pages/TicketAnalysisPage";
-
-// (You will add these later)
-// import AgentPerformancePage from "./pages/AgentPerformancePage";
+import AgentPerformancePage from "./pages/AgentPerformancePage";
 // import TimeAnalysisPage from "./pages/TimeAnalysisPage";
 // import ChannelAnalysisPage from "./pages/ChannelAnalysisPage";
 // import SLAAnalysisPage from "./pages/SLAAnalysisPage";
@@ -12,7 +10,7 @@ import TicketAnalysisPage from "./pages/TicketAnalysisPage";
 type Page =
   | "overview"
   | "tickets";
-//  | "agents"
+  | "agents"
 //  | "time"
 //  | "channel"
 //  | "sla";
