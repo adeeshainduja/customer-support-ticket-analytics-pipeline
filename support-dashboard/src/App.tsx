@@ -15,7 +15,7 @@ type Page =
   | "channel"
   | "sla";
 
-const App: React.FC = () => {
+export default function App() {
   const [activePage, setActivePage] = useState<Page>("overview");
 
   const renderPage = () => {
@@ -38,49 +38,32 @@ const App: React.FC = () => {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      {/* SIDEBAR */}
-      <div style={{ width: "240px", background: "#151c27", color: "#fff", padding: "20px" }}>
-        <h2 style={{ color: "#2F80ED" }}>Support Analytics</h2>
+    <div style={{ display: "flex", height: "100vh" }}>
+      {/* Sidebar */}
+      <div style={{ width: "250px", background: "#111827", color: "white", padding: "20px" }}>
+        <h2>Support Dashboard</h2>
 
-        <nav style={{ marginTop: "30px" }}>
-          <SidebarButton label="Overview" active={activePage === "overview"} onClick={() => setActivePage("overview")} />
-          <SidebarButton label="Tickets" active={activePage === "tickets"} onClick={() => setActivePage("tickets")} />
-          <SidebarButton label="Agents" active={activePage === "agents"} onClick={() => setActivePage("agents")} />
-          <SidebarButton label="Time" active={activePage === "time"} onClick={() => setActivePage("time")} />
-          <SidebarButton label="Channel" active={activePage === "channel"} onClick={() => setActivePage("channel")} />
-          <SidebarButton label="SLA" active={activePage === "sla"} onClick={() => setActivePage("sla")} />
-        </nav>
+        {["overview","tickets","agents","time","channel","sla"].map((page) => (
+          <div
+            key={page}
+            onClick={() => setActivePage(page as Page)}
+            style={{
+              padding: "10px",
+              cursor: "pointer",
+              background: activePage === page ? "#2563eb" : "transparent",
+              marginTop: "10px",
+              borderRadius: "6px"
+            }}
+          >
+            {page.toUpperCase()}
+          </div>
+        ))}
       </div>
 
-      <div style={{ flex: 1 }}>{renderPage()}</div>
+      {/* Content */}
+      <div style={{ flex: 1, padding: "20px" }}>
+        {renderPage()}
+      </div>
     </div>
   );
-};
-
-const SidebarButton = ({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active?: boolean;
-  onClick?: () => void;
-}) => {
-  return (
-    <div
-      onClick={onClick}
-      style={{
-        padding: "12px",
-        marginBottom: "10px",
-        borderRadius: "8px",
-        cursor: "pointer",
-        background: active ? "#2F80ED" : "transparent",
-      }}
-    >
-      {label}
-    </div>
-  );
-};
-
-export default App;
+}
