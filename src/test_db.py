@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 
-engine = create_engine("postgresql://postgres:780416@localhost:5432/support_ticket_db")
+engine = create_engine("postgresql://postgres:(password)@localhost:5432/support_ticket_db")
 
 try:
     conn = engine.connect()
